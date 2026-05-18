@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API_KEY = "8b9bf6c5";
+const API_KEY = "d92a8424";
 
 function App() {
   const [search, setSearch] = useState("");
@@ -21,6 +21,11 @@ function App() {
       .then((data) => {
         setMovies(data.Search || []);
         setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        setMovies([]);
+        setLoading(false);
       });
   };
 
@@ -31,6 +36,11 @@ function App() {
       .then((res) => res.json())
       .then((data) => {
         setSelectedMovie(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        setSelectedMovie(null);
         setLoading(false);
       });
   };
@@ -69,7 +79,7 @@ function App() {
  
   return (
     <div className="container">
-      <h1 className="title"> Movie Finder</h1>
+      <h1 className="title"> Movie Hub</h1>
 
       <div className="search-box">
         <input
